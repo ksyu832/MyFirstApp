@@ -43,6 +43,7 @@ android {
     }
 
     dependencies {
+        implementation("com.google.android.material:material:1.11.0")
         //noinspection UseTomlInstead
         implementation("androidx.recyclerview:recyclerview:1.4.0")
         // Lifecycle и ViewModel
