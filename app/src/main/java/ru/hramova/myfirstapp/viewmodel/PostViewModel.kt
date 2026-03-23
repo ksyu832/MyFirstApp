@@ -62,6 +62,20 @@ class PostViewModel : ViewModel() {
         _edited.value = empty
         _editingMode.value = false
     }
+
+    fun saveEditedPost(postId: Long, newContent: String) {
+        val currentPosts = data.value ?: return
+        val existingPost = currentPosts.find { it.id == postId } ?: return
+
+        val updatedPost = existingPost.copy(content = newContent)
+
+        repository.save(updatedPost)
+
+        _edited.value = empty
+        _editingMode.value = false
+    }
+
+
 }
 
 
