@@ -11,7 +11,7 @@ object FormatUtils {
                 if (millions % 1.0 == 0.0) {
                     "${millions.toInt()}M"
                 } else {
-                    decimalFormat.format(millions) + "M"
+                    DecimalFormat(".0").format(millions) + "M"
                 }
             }
             count >= 10_000 -> {
@@ -22,7 +22,7 @@ object FormatUtils {
                 if (thousands % 1.0 == 0.0) {
                     "${thousands.toInt()}K"
                 } else {
-                    decimalFormat.format(thousands) + "K"
+                    DecimalFormat(".0").format(thousands) + "K"
                 }
             }
             else -> count.toString()

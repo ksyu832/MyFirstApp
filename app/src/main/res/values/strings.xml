@@ -22,4 +22,5 @@
     <string name="cancel_edit_hint">Editing...</string>
     <string name="cancel_edit">Cancel</string>
     <string name="_0">0</string>
+    <string name="enter_comment">Enter a comment</string>
 </resources>

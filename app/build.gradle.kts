@@ -44,17 +44,10 @@ android {
 
     dependencies {
         implementation("com.google.android.material:material:1.11.0")
-        //noinspection UseTomlInstead
-        implementation("androidx.recyclerview:recyclerview:1.4.0")
-        // Lifecycle и ViewModel
-        //noinspection UseTomlInstead
-        implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0")
-        // LiveData
-        //noinspection UseTomlInstead
-        implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.10.0")
-        // Для viewModels delegation
-        //noinspection UseTomlInstead
-        implementation("androidx.activity:activity-ktx:1.13.0")
+        implementation("androidx.recyclerview:recyclerview:1.3.2")
+        implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0")
+        implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.7.0")
+        implementation("androidx.activity:activity-ktx:1.8.0")
 
         implementation(libs.androidx.core.ktx)
         implementation(libs.androidx.appcompat)

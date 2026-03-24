@@ -22,5 +22,7 @@
     <string name="save_post">Опубликовать</string>
     <string name="cancel_edit_hint">Редактирование...</string>
     <string name="cancel_edit">Отменить</string>
+    <string name="_0">0</string>
+    <string name="enter_comment">Введите комментарий</string>
 
 </resources>
