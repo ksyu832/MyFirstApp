@@ -48,6 +48,7 @@ android {
         implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0")
         implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.7.0")
         implementation("androidx.activity:activity-ktx:1.8.0")
+        implementation("androidx.fragment:fragment-ktx:1.6.0")
 
         implementation(libs.androidx.core.ktx)
         implementation(libs.androidx.appcompat)
@@ -58,4 +59,10 @@ android {
         androidTestImplementation(libs.androidx.junit)
         androidTestImplementation(libs.androidx.espresso.core)
     }
+}
+dependencies {
+    implementation(libs.androidx.appcompat)
+    implementation(libs.material)
+    implementation(libs.androidx.activity)
+    implementation(libs.androidx.constraintlayout)
 }
