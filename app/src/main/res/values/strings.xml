@@ -23,4 +23,15 @@
     <string name="cancel_edit">Cancel</string>
     <string name="_0">0</string>
     <string name="add_post">Add a post</string>
+    <string name="edit_post_title">New post</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="edit_post_edit_title">Edit post</string>
+    <string name="error_empty_content">Text cannot be empty</string>
+    <string name="play_video">Play video</string>
+    <string name="open_external">Open in external app</string>
+    <string name="error_no_video_app">No video app found</string>
+    <string name="error_cannot_open_video">Unable to open video</string>
+    <string name="share_post_via">Share via</string>
+
 </resources>
