@@ -1,15 +1,18 @@
 package ru.hramova.myfirstapp.viewmodel
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
 import ru.hramova.myfirstapp.dto.Post
 import ru.hramova.myfirstapp.repository.PostRepository
-import ru.hramova.myfirstapp.repository.PostRepositoryInMemoryImpl
+import ru.hramova.myfirstapp.repository.PostRepositoryFileImpl
 
-class PostViewModel : ViewModel() {
+class PostViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val repository: PostRepository = PostRepositoryInMemoryImpl()
+    private val repository: PostRepository = PostRepositoryFileImpl(application)
+
+    val data: LiveData<List<Post>> = repository.getAll()
 
     private val empty = Post(
         id = 0,
@@ -18,8 +21,6 @@ class PostViewModel : ViewModel() {
         published = ""
     )
 
-    val data: LiveData<List<Post>> = repository.getAll()
-
     private val _edited = MutableLiveData(empty)
     val edited: LiveData<Post> = _edited
 
@@ -27,11 +28,8 @@ class PostViewModel : ViewModel() {
     val editingMode: LiveData<Boolean> = _editingMode
 
     fun likeById(id: Long) = repository.likeById(id)
-
     fun shareById(id: Long) = repository.shareById(id)
-
     fun increaseViews(id: Long) = repository.increaseViews(id)
-
     fun removeById(id: Long) = repository.removeById(id)
 
     fun save() {
@@ -62,20 +60,16 @@ class PostViewModel : ViewModel() {
         _edited.value = empty
         _editingMode.value = false
     }
-
     fun saveEditedPost(postId: Long, newContent: String) {
         val currentPosts = data.value ?: return
         val existingPost = currentPosts.find { it.id == postId } ?: return
-
         val updatedPost = existingPost.copy(content = newContent)
 
         repository.save(updatedPost)
-
         _edited.value = empty
         _editingMode.value = false
     }
-
-
 }
+
 
 
